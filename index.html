@@ -25,6 +25,7 @@ body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,#0d1728
 h1,h2,h3{line-height:1.2}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+h2[tabindex="-1"]:focus-visible{outline:none}
 .skip{position:absolute;left:12px;top:-48px;z-index:60;background:var(--lime);color:var(--lime-ink);padding:10px 14px;border-radius:var(--r-sm);font-weight:700;font-size:13px;text-decoration:none}
 .skip:focus{top:10px}
 header{position:sticky;top:0;z-index:20;padding:14px 16px 12px;background:#0b1220ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -262,7 +263,7 @@ dialog p{font-size:12.5px;color:var(--muted);margin:0 0 16px;line-height:1.55}
 
 <dialog id="confirmDialog" aria-labelledby="dlgTitle">
   <h2 id="dlgTitle">Effacer tout le suivi ?</h2>
-  <p>Les 40 exercices validés, l'historique des 7 derniers jours et l'objectif hebdomadaire seront effacés de cet appareil. Cette action ne peut pas être annulée.</p>
+  <p>Les exercices validés et l'historique des 7 derniers jours seront effacés de cet appareil. Votre objectif hebdomadaire est conservé. Cette action ne peut pas être annulée.</p>
   <div class="btnrow" style="justify-content:flex-end">
     <button class="btn secondary" id="dlgCancel">Annuler</button>
     <button class="btn danger" id="dlgConfirm">Effacer</button>

@@ -48,7 +48,7 @@ Le fichier `.nojekyll` présent à la racine évite tout traitement Jekyll inuti
 
 ## Données et confidentialité
 
-Aucun compte, aucun serveur, aucune requête réseau : la progression, l'historique et les préférences sont stockés uniquement dans le `localStorage` du navigateur, sous la clé `musclecoach.v3`. Le bouton « Effacer le suivi » du tableau de bord remet tout à zéro après confirmation. Les données d'une ancienne version (`mc2done`) sont migrées automatiquement.
+Aucun compte, aucun serveur, aucune requête réseau : la progression, l'historique et les préférences sont stockés uniquement dans le `localStorage` du navigateur, sous la clé `musclecoach.v3`. Le bouton « Effacer le suivi » du tableau de bord efface les exercices validés et l'historique après confirmation, en conservant l'objectif hebdomadaire. Les données d'une ancienne version (`mc2done`) sont migrées automatiquement.
 
 ## Avertissement
 
