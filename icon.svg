@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MuscleCoach Plus">
+  <rect width="512" height="512" rx="113" fill="#0b1220"/>
+  <g fill="#b8f34a">
+    <rect x="123" y="177" width="266" height="82" rx="41"/>
+    <rect x="137" y="147" width="44" height="218" rx="22"/>
+    <rect x="331" y="147" width="44" height="218" rx="22"/>
+  </g>
+</svg>
