@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>MuscleCoach Plus</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f32;--panel2:#202e46;--line:#30415c;--txt:#f5f7fb;--muted:#aab8cb;--lime:#b8f34a;--blue:#8dc8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2d);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:10;padding:15px 16px 13px;background:#0b1220ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{height:43px;width:43px;border-radius:14px;background:#03060b;color:var(--lime);display:grid;place-items:center;font-size:26px}
+h1{font-size:19px;margin:0}.subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+main{max-width:780px;margin:auto;padding:14px 13px 100px}.page{display:none}.page.active{display:block}
+.hero{padding:18px;border:1px solid #40516b;border-radius:21px;background:linear-gradient(135deg,#293d53,#18273d 65%,#26391d);margin:3px 0 18px}
+.hero h2{font-size:23px;margin:0 0 7px}.hero p{font-size:13px;line-height:1.5;color:#d4deeb;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:9px;background:#ffffff12;border-radius:12px}.stat b{display:block;color:var(--lime);font-size:18px}.stat span{font-size:10px;color:#cbd5e3}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}.heading h2{font-size:18px;margin:0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.muscle{min-height:105px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;color:var(--txt);cursor:pointer}
+.muscle:active,.btn:active{transform:scale(.98)}.muscle .emoji{font-size:25px}.muscle strong{display:block;font-size:14px;margin:6px 0 3px}.muscle small{font-size:10px;color:var(--muted)}
+.toolbar{display:flex;gap:7px;overflow:auto;padding:2px 0 8px}.pill{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:9px 12px;border-radius:99px;font-size:11px}.pill.active{background:var(--lime);color:#14200a;border-color:var(--lime);font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px;margin:10px 0}
+.exhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.exhead h3{font-size:15px;margin:0 0 4px}.tag{font-size:9px;white-space:nowrap;color:var(--lime);background:#b8f34a18;border-radius:99px;padding:5px 7px}
+.desc{font-size:12px;line-height:1.5;color:var(--muted);margin:7px 0 10px}
+.demo{height:174px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#354660,#101a2b 75%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.demo svg{width:100%;height:100%;max-width:390px}.figure{stroke:#e2eafa;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.equip{stroke:#8194ae;stroke-width:5;stroke-linecap:round;fill:none}.muscle{stroke:var(--lime);stroke-width:9;stroke-linecap:round;fill:none}.joint{fill:#e2eafa}
+.phase{font-size:9px;position:absolute;bottom:7px;left:8px;background:#0008;color:#e3eaf5;padding:5px 7px;border-radius:7px}
+.demo svg .moving{transform-box:fill-box;transform-origin:center;animation:cycle 3s ease-in-out infinite alternate}
+@keyframes cycle{0%{transform:translateY(6px) rotate(-4deg)}100%{transform:translateY(-5px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.demo svg .moving{animation:none}}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.meta span{background:var(--panel2);padding:7px 8px;border-radius:8px;font-size:10px}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 12px;background:var(--lime);color:#17210d;font-weight:800;font-size:11px;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.details{display:none;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;color:#d6e0ef;font-size:12px;line-height:1.55}.details.open{display:block}
+.note{font-size:11px;line-height:1.5;color:var(--muted);background:#151f32;border:1px solid var(--line);border-radius:13px;padding:11px;margin:15px 0}
+.progress{height:8px;background:#2c3b54;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--lime);width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.big{font-size:30px;color:var(--lime);font-weight:800}
+select,input{background:#0b1423;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:8px;font-size:12px}
+.timer{font-size:27px;font-weight:800;color:var(--lime);text-align:center;padding:9px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:12;display:flex;justify-content:space-around;background:#0b1220f2;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:4px}nav button b{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--lime)}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">💪</div><div><h1>MuscleCoach Plus</h1><div class="subtitle">Entraînement guidé · muscle par muscle</div></div></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h2>Construisez votre programme</h2><p>Choisissez un groupe musculaire, suivez les consignes et cochez vos exercices au fil de la séance.</p><div class="stats"><div class="stat"><b>8</b><span>groupes musculaires</span></div><div class="stat"><b>40</b><span>exercices proposés</span></div><div class="stat"><b>3</b><span>niveaux réglables</span></div></div></div>
+ <div class="heading"><h2>Groupes musculaires</h2><small class="muted">Touchez une zone</small></div><div class="grid" id="muscleGrid"></div>
+ <div class="note">Sécurité : commencez léger, échauffez-vous 5 à 10 minutes et gardez une amplitude confortable. En cas de douleur inhabituelle, arrêtez l’exercice. Les charges doivent être adaptées à votre condition physique.</div>
+</section>
+<section id="program" class="page">
+ <div class="heading"><h2 id="groupName">Programme</h2><small class="muted" id="groupDesc"></small></div>
+ <div class="toolbar" id="levels"><button class="pill active" data-level="Débutant">Débutant</button><button class="pill" data-level="Intermédiaire">Intermédiaire</button><button class="pill" data-level="Doux">Doux / reprise</button></div>
+ <div class="toolbar"><button class="pill active" data-filter="all">Tous les exercices</button><button class="pill" data-filter="machine">Machines</button><button class="pill" data-filter="free">Haltères / poids du corps</button></div>
+ <div id="exerciseList"></div>
+ <button class="btn secondary" onclick="showPage('home')">← Tous les muscles</button>
+ <div class="note">Les dessins animés sont des schémas pédagogiques stylisés : ils montrent le mouvement général et la zone principalement sollicitée, pas une vidéo médicale ni une analyse biomécanique exacte.</div>
+</section>
+<section id="tracking" class="page">
+ <div class="heading"><h2>Mon suivi</h2><small class="muted">Enregistré sur cet appareil</small></div>
+ <div class="card"><div class="row"><div><div class="muted" style="font-size:12px">Exercices validés</div><div class="big" id="doneCount">0</div></div><div style="font-size:34px">🏆</div></div><div class="progress"><span id="progressBar"></span></div><p class="desc" id="progressText">Commencez votre première séance.</p></div>
+ <div class="card"><h3 style="margin-top:0;font-size:15px">Temps de repos</h3><div class="timer" id="timer">01:00</div><div class="btnrow" style="justify-content:center"><button class="btn" onclick="startTimer()">Démarrer 60 s</button><button class="btn secondary" onclick="resetTimer()">Réinitialiser</button></div></div>
+ <div class="card"><h3 style="margin-top:0;font-size:15px">Réglage personnel</h3><label class="desc" for="goal">Objectif de séances par semaine</label><div><select id="goal" onchange="saveGoal()"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div><p class="desc" id="goalText"></p></div>
+ <button class="btn secondary" onclick="resetProgress()">Effacer le suivi</button>
+</section>
+<section id="schedule" class="page">
+ <div class="heading"><h2>Exemple de semaine</h2><small class="muted">Planning modulable</small></div>
+ <div class="card"><b>Jour 1 · Haut du corps</b><p class="desc">Pectoraux · Dos · Épaules</p></div>
+ <div class="card"><b>Jour 2 · Bas du corps</b><p class="desc">Jambes · Fessiers · Abdominaux</p></div>
+ <div class="card"><b>Jour 3 · Bras et rappel</b><p class="desc">Biceps · Triceps · Abdominaux</p></div>
+ <div class="note">Laissez idéalement un jour de récupération entre deux séances sollicitant fortement les mêmes muscles. Adaptez ce planning à votre récupération et à votre expérience.</div>
+</section>
+</main>
+<nav><button class="active" onclick="showPage('home',this)"><b>⌂</b>Accueil</button><button onclick="showPage('schedule',this)"><b>▦</b>Semaine</button><button onclick="showPage('tracking',this)"><b>◷</b>Suivi</button></nav>
+<script>
+const data=[
+['pectoraux','Pectoraux','Poitrine','🏋️',[
+['Développé couché','Barre / haltères','Allongé sur le banc, descendez vers la poitrine puis poussez sans verrouiller brutalement les coudes.','3','8–12','Gardez les pieds au sol et les omoplates stables.','free'],
+['Développé incliné','Banc incliné + haltères','Descendez les haltères de chaque côté du haut de la poitrine puis remontez lentement.','3','10–12','Évitez de creuser excessivement le bas du dos.','free'],
+['Presse pectorale','Machine','Réglez le siège, poussez les poignées vers l’avant puis revenez lentement.','3','10–12','Gardez les épaules basses et contrôlez le retour.','machine'],
+['Écartés poulie','Poulies vis-à-vis','Bras légèrement fléchis, rapprochez les mains devant vous puis ouvrez sans tirer sur les épaules.','2–3','12–15','Utilisez une charge modérée.','machine'],
+['Pompes inclinées','Banc stable','Mains sur un support stable, pliez les coudes pour rapprocher le buste puis repoussez.','2–3','8–12','Plus le support est haut, plus l’exercice est facile.','free']]],
+['dos','Dos','Dorsaux et milieu du dos','🧗',[
+['Tirage vertical','Poulie haute','Tirez la barre vers le haut de la poitrine en rapprochant les omoplates puis remontez lentement.','3','8–12','Ne tirez pas derrière la nuque.','machine'],
+['Rowing assis','Poulie basse','Tirez la poignée vers le ventre en gardant le buste stable, puis tendez les bras avec contrôle.','3','10–12','Évitez l’élan du buste.','machine'],
+['Rowing haltère','Haltère + banc','Une main en appui, tirez l’haltère vers la hanche puis redescendez.','3','10–12 / côté','Gardez le dos neutre.','free'],
+['Tirage poitrine prise neutre','Machine','Ramenez les poignées vers le torse sans hausser les épaules.','2–3','10–12','Réglez la machine pour garder une trajectoire confortable.','machine'],
+['Extensions lombaires douces','Banc adapté','Redressez le buste dans l’alignement du corps puis revenez sans hyperextension.','2','10–12','Ne cherchez pas à monter très haut.','free']]],
+['epaules','Épaules','Deltoïdes','🏹',[
+['Développé épaules','Machine / haltères','Poussez vers le haut dans une trajectoire confortable puis redescendez à hauteur des épaules.','3','8–12','Ne cambrez pas le dos.','machine'],
+['Élévations latérales','Haltères','Levez les bras sur les côtés jusqu’à hauteur confortable, coudes souples.','3','12–15','Évitez de hausser les épaules.','free'],
+['Oiseau','Machine / haltères','Ouvrez les bras sur les côtés pour solliciter l’arrière des épaules.','3','12–15','Charge légère et contrôle.','free'],
+['Face pull','Poulie + corde','Tirez la corde vers le visage en écartant les mains et en gardant les coudes hauts.','2–3','12–15','Ne compensez pas avec le bas du dos.','machine'],
+['Élévation frontale','Haltères légers','Montez les bras devant vous jusqu’à hauteur des épaules puis redescendez.','2','10–12','À faire sans douleur à l’épaule.','free']]],
+['biceps','Biceps','Avant du bras','💪',[
+['Curl haltères','Haltères','Fléchissez les coudes sans balancer le buste puis redescendez lentement.','3','10–12','Gardez les coudes près du corps.','free'],
+['Curl pupitre','Banc pupitre','Bras appuyés, montez la charge sans décoller les bras.','3','10–12','Ne forcez pas en extension complète.','machine'],
+['Curl marteau','Haltères','Paumes face à face, montez les haltères en gardant les poignets neutres.','3','10–12','Évitez l’élan.','free'],
+['Curl poulie basse','Poulie','Fléchissez les coudes contre la résistance, puis revenez lentement.','2–3','12–15','Gardez le tronc stable.','machine'],
+['Curl alterné assis','Haltères + banc','Alternez les bras en restant assis et sans mouvement d’épaule.','2–3','10 / bras','Choisissez une charge contrôlable.','free']]],
+['triceps','Triceps','Arrière du bras','🦾',[
+['Extension poulie','Poulie haute + corde','Coudes près du corps, poussez la corde vers le bas puis revenez lentement.','3','10–15','Ne bougez pas les épaules.','machine'],
+['Extension au-dessus tête','Corde / haltère','Fléchissez les coudes puis tendez les bras sans cambrer.','2–3','10–12','Amplitude sans douleur.','free'],
+['Presse triceps','Machine','Poussez les poignées jusqu’à une extension confortable puis revenez sous contrôle.','3','10–12','Réglez le siège à votre taille.','machine'],
+['Kickback','Haltère','Buste incliné et coude fixe, tendez l’avant-bras vers l’arrière.','2–3','12','Gardez le coude près du corps.','free'],
+['Extension unilatérale','Poulie','Tendez un bras à la fois, sans tourner le tronc.','2','12 / bras','Contrôlez le retour.','machine']]],
+['jambes','Jambes','Quadriceps et ischio-jambiers','🦵',[
+['Presse à cuisses','Machine presse','Poussez la plateforme sans verrouiller les genoux puis redescendez dans une amplitude confortable.','3','10–12','Gardez le bassin plaqué au dossier.','machine'],
+['Leg extension','Machine quadriceps','Tendez les jambes progressivement puis redescendez lentement.','2–3','12–15','Alignez l’axe de la machine avec le genou.','machine'],
+['Leg curl','Machine ischio-jambiers','Ramenez les talons puis revenez lentement sans à-coups.','3','10–15','Évitez de décoller le bassin.','machine'],
+['Squat sur banc','Poids du corps','Reculez les hanches pour toucher légèrement le banc puis redressez-vous.','2–3','8–12','Le banc aide à contrôler la profondeur.','free'],
+['Mollets debout','Machine / poids du corps','Montez sur la pointe des pieds puis redescendez lentement.','3','12–15','Tenez un appui si nécessaire.','free']]],
+['fessiers','Fessiers','Grand et moyen fessier','🍑',[
+['Hip thrust','Banc + barre / machine','Poussez les hanches vers le haut puis redescendez avec contrôle.','3','10–12','Gardez les côtes basses en haut.','free'],
+['Abduction','Machine abducteurs','Écartez les genoux contre la résistance puis revenez lentement.','3','12–15','Évitez les mouvements brusques.','machine'],
+['Extension de hanche','Poulie basse','Poussez la jambe vers l’arrière sans cambrer puis revenez lentement.','2–3','12 / côté','Gardez le bassin stable.','machine'],
+['Pont fessier','Tapis','Allongé sur le dos, poussez dans les pieds pour soulever le bassin puis redescendez.','3','12–15','Ne creusez pas le dos en haut.','free'],
+['Step-up bas','Marche stable','Montez sur une marche basse en poussant dans le pied posé dessus puis redescendez.','2','8–10 / côté','Utilisez un appui si l’équilibre est incertain.','free']]],
+['abdos','Abdominaux','Sangle abdominale','🎯',[
+['Crunch au sol','Tapis','Enroulez légèrement le haut du buste puis redescendez sans tirer sur la nuque.','2–3','10–15','Le mouvement est court et contrôlé.','free'],
+['Gainage adapté','Tapis / appui sur banc','Maintenez le corps aligné sur les avant-bras ou sur un support surélevé.','2–3','15–30 s','Arrêtez si le bas du dos se creuse.','free'],
+['Dead bug','Tapis','Allongé sur le dos, tendez lentement bras et jambe opposés en gardant le tronc stable.','2','8 / côté','Gardez le bas du dos confortable.','free'],
+['Pallof press','Poulie / élastique','Poussez les mains devant vous en résistant à la rotation du tronc.','2–3','10 / côté','Restez face à l’avant.','machine'],
+['Relevé de genoux','Chaise romaine adaptée','Ramenez doucement les genoux vers le buste puis redescendez sans balancer.','2','8–12','Choisissez une variante stable.','machine']]]
+];
+let current=data[0],level='Débutant',filter='all',done=JSON.parse(localStorage.getItem('mc2done')||'{}'),timerInterval=null,seconds=60;
+function drawGroups(){document.getElementById('muscleGrid').innerHTML=data.map(g=>`<button class="muscle" onclick="openGroup('${g[0]}')"><span class="emoji">${g[3]}</span><strong>${g[1]}</strong><small>${g[2]} · ${g[4].length} exercices</small></button>`).join('')}
+function openGroup(id){current=data.find(g=>g[0]===id);document.getElementById('groupName').textContent=current[3]+' '+current[1];document.getElementById('groupDesc').textContent=current[2];renderExercises();showPage('program')}
+function diagram(i){let poses=[
+`<path class="equip" d="M75 143V20M245 143V20M75 20H245M95 143H225"/><g class="moving"><circle class="figure" cx="160" cy="39" r="10"/><path class="figure" d="M160 50V93M160 61L116 78L98 57M160 61L204 78L222 57M160 93L135 137M160 93L185 137"/><path class="muscle" d="M116 78L137 72M183 72L204 78"/></g>`,
+`<path class="equip" d="M70 18V142M250 18V142M70 18H250"/><g class="moving"><circle class="figure" cx="158" cy="39" r="10"/><path class="figure" d="M158 50L158 98L130 139M158 98L186 139M158 62L116 46L99 25M158 62L200 46L217 25"/><path class="muscle" d="M116 46L99 25M200 46L217 25"/></g>`,
+`<path class="equip" d="M160 18V142M90 142H230"/><g class="moving"><circle class="figure" cx="160" cy="39" r="10"/><path class="figure" d="M160 50V97M160 63L122 27M160 63L198 27M160 97L135 139M160 97L185 139"/><path class="muscle" d="M122 27L113 18M198 27L207 18"/></g>`];
+return `<svg viewBox="0 0 320 165" aria-label="Schéma du mouvement">${poses[i%3]}</svg>`}
+function renderExercises(){let ex=current[4].map((e,i)=>({e,i})).filter(x=>filter==='all'||x.e[6]===filter);
+document.getElementById('exerciseList').innerHTML=ex.map(({e,i})=>{let key=current[0]+'-'+i,checked=!!done[key];let sets=level==='Doux'?'2':level==='Intermédiaire'?(i===0?'4':'3'):e[3],reps=level==='Doux'?'8–10':e[4];return `<article class="card"><div class="exhead"><div><h3>${i+1}. ${e[0]}</h3><div class="desc">${e[1]}</div></div><span class="tag">${checked?'VALIDÉ':'À FAIRE'}</span></div><div class="demo">${diagram(i)}<span class="phase">Animation en boucle · vue complète</span></div><p class="desc">${e[2]}</p><div class="meta"><span>▦ ${sets} séries</span><span>↻ ${reps}</span><span>◷ Repos 60–90 s</span></div><div class="btnrow"><button class="btn" onclick="toggleDone('${key}')">${checked?'✓ Validé':'Valider exercice'}</button><button class="btn secondary" onclick="this.parentElement.nextElementSibling.classList.toggle('open')">Technique & conseils</button></div><div class="details"><b>Conseil technique :</b> ${e[5]}<br><b>Rythme :</b> environ 2 secondes pour la phase de retour, sans à-coups.<br><b>Respiration :</b> soufflez pendant l’effort, inspirez au retour.</div></article>`}).join('')}
+function toggleDone(k){done[k]=!done[k];localStorage.setItem('mc2done',JSON.stringify(done));renderExercises();updateStats()}
+function updateStats(){let n=Object.values(done).filter(Boolean).length;document.getElementById('doneCount').textContent=n;document.getElementById('progressBar').style.width=Math.min(100,n/40*100)+'%';document.getElementById('progressText').textContent=n+' exercice(s) validé(s) sur 40 proposés.'}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else if(id==='home')document.querySelector('nav button').classList.add('active')}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));renderExercises()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderExercises()});
+function startTimer(){clearInterval(timerInterval);seconds=60;tick();timerInterval=setInterval(()=>{seconds--;tick();if(seconds<=0){clearInterval(timerInterval);if(navigator.vibrate)navigator.vibrate(200)}},1000)}
+function tick(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function resetTimer(){clearInterval(timerInterval);seconds=60;tick()}
+function saveGoal(){let g=document.getElementById('goal').value;localStorage.setItem('mc2goal',g);document.getElementById('goalText').textContent='Objectif choisi : '+g+' séances par semaine.'}
+function resetProgress(){if(confirm('Effacer le suivi de tous les exercices ?')){done={};localStorage.setItem('mc2done','{}');updateStats();renderExercises()}}
+document.getElementById('goal').value=localStorage.getItem('mc2goal')||'3';drawGroups();updateStats();saveGoal();
+</script></body></html>
