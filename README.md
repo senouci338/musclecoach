@@ -6,7 +6,7 @@ Application web de musculation « prête à l'emploi » : 8 groupes musculaires,
 
 - **Accueil** : vue d'ensemble des 8 groupes musculaires avec la progression de chacun (0/5, 2/5…) et les chiffres clés du programme.
 - **Programme** : pour chaque groupe, 5 exercices avec matériel, description, séries, répétitions, temps de repos et conseils techniques. Trois niveaux (Débutant, Intermédiaire, Doux / reprise) ajustent le volume de séries, et le programme se filtre par matériel (machines, haltères / poids du corps) ou par recherche texte.
-- **Schémas animés** : chaque exercice affiche un schéma de mouvement animé, étiqueté par famille (poussée horizontale, tirage vertical, flexion du genou…) avec la zone musculaire principalement sollicitée mise en évidence. Ce sont des schémas pédagogiques stylisés, pas des animations anatomiques.
+- **Illustrations anatomiques** : chaque exercice affiche une illustration réaliste du mouvement, étiquetée par famille (poussée horizontale, tirage vertical, flexion du genou…) avec la zone musculaire principalement sollicitée mise en évidence en vert. Ce sont des reconstitutions pédagogiques, pas une analyse biomécanique.
 - **Validation** : on coche un exercice, ou tout un groupe d'un seul geste. La progression est conservée sur l'appareil et rechargée à la prochaine visite.
 - **Suivi** : nombre d'exercices validés sur 40, barre de progression, historique des 7 derniers jours, objectif hebdomadaire de séances réglable et progression détaillée par groupe.
 - **Export CSV** : un bouton télécharge le suivi complet (état des 40 exercices, séries, répétitions, historique des 7 jours) dans un fichier CSV prêt pour un tableur, séparateur point-virgule et encodage UTF-8 avec BOM.
@@ -23,6 +23,7 @@ manifest.webmanifest    métadonnées de l'application installable
 sw.js                   service worker (cache de la coquille applicative)
 icon.svg                icône vectorielle
 icons/                  icônes PNG 192/512 px et icône Apple
+img/exercises/          illustrations des 14 familles de mouvements (JPEG 1120×630)
 ```
 
 ## Utilisation locale

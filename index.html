@@ -66,7 +66,8 @@ main{max-width:780px;margin:auto;padding:14px 13px 104px}
 .tag{font-size:9.5px;white-space:nowrap;color:var(--lime);background:#b8f34a18;border:1px solid #b8f34a33;border-radius:99px;padding:4px 8px;font-weight:700;letter-spacing:.03em}
 .tag.done{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
 .desc{font-size:12.5px;line-height:1.5;color:var(--muted);margin:7px 0 10px}
-.demo{height:196px;max-width:440px;margin:10px auto;border-radius:var(--r-md);background:radial-gradient(circle at 50% 38%,#33445e,#0f192a 78%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #24344b}
+.demo{max-width:480px;aspect-ratio:16/9;margin:10px auto;border-radius:var(--r-md);background:#0f192a;position:relative;overflow:hidden;border:1px solid #24344b}
+.demo img{width:100%;height:100%;object-fit:cover;display:block}
 .demo svg{width:100%;height:100%;max-width:390px;display:block}
 figure{margin:0}
 .figure{stroke:#e6edf8;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -177,7 +178,7 @@ dialog p{font-size:12.5px;color:var(--muted);margin:0 0 16px;line-height:1.55}
     <button class="btn secondary" data-go="home">← Tous les muscles</button>
     <button class="btn" id="validateGroup">Tout valider</button>
   </div>
-  <div class="note">Les dessins animés sont des schémas pédagogiques stylisés : ils montrent le mouvement général et la zone principalement sollicitée, pas une vidéo médicale ni une analyse biomécanique exacte.</div>
+  <div class="note">Les illustrations sont des reconstitutions pédagogiques : elles montrent le mouvement général et la zone principalement sollicitée. Ce ne sont ni des analyses biomécaniques exactes ni un substitut à un encadrement professionnel.</div>
 </section>
 
 <section id="tracking" class="page" aria-labelledby="trackTitle">
@@ -369,137 +370,9 @@ var DATA=[
 ]}
 ];
 
-/* ---------- Schémas animés (squelettes interpolés) ---------- */
-var PATTERNS={
- bench:{label:'Poussée horizontale',zone:[128,86,18,10],eq:'<path class="equip" d="M66 98H240M84 98V148M228 98V148"/>',
-  A:{head:[92,86],neck:[112,90],shoulder:[116,92],hip:[166,90],knee:[192,106],ankle:[194,148],toe:[208,152],elbow:[126,72],hand:[112,60]},
-  B:{head:[92,86],neck:[112,90],shoulder:[116,92],hip:[166,90],knee:[192,106],ankle:[194,148],toe:[208,152],elbow:[130,58],hand:[128,32]}},
- row:{label:'Tirage horizontal',zone:[160,78,14,10],eq:'<path class="equip" d="M78 30V150"/><circle class="equip-dot" cx="78" cy="80" r="4"/><path class="equip" d="M186 108H240M230 108V150"/>',
-  A:{head:[150,46],neck:[156,60],shoulder:[158,64],hip:[178,104],knee:[210,104],ankle:[212,148],toe:[226,150],elbow:[138,76],hand:[112,80],pulley:[78,80]},
-  B:{head:[150,46],neck:[156,60],shoulder:[158,64],hip:[178,104],knee:[210,104],ankle:[212,148],toe:[226,150],elbow:[150,84],hand:[172,92],pulley:[78,80]}},
- pulldown:{label:'Tirage vertical',zone:[166,80,13,11],eq:'<path class="equip" d="M110 12H226"/><path class="equip" d="M186 108H240M230 108V150"/>',
-  A:{head:[166,42],neck:[168,58],shoulder:[168,60],hip:[176,104],knee:[206,104],ankle:[208,148],toe:[222,150],elbow:[172,34],hand:[170,14]},
-  B:{head:[166,42],neck:[168,58],shoulder:[168,60],hip:[176,104],knee:[206,104],ankle:[208,148],toe:[222,150],elbow:[154,70],hand:[140,84]}},
- pressV:{label:'Poussée au-dessus de la tête',zone:[160,56,26,8],eq:'',
-  A:{head:[160,34],neck:[160,50],hip:[160,102],shoulderL:[144,56],shoulderR:[176,56],elbowL:[132,72],handL:[138,54],elbowR:[188,72],handR:[182,54],kneeL:[150,132],ankleL:[148,164],kneeR:[170,132],ankleR:[172,164]},
-  B:{head:[160,34],neck:[160,50],hip:[160,102],shoulderL:[144,56],shoulderR:[176,56],elbowL:[142,38],handL:[146,18],elbowR:[178,38],handR:[174,18],kneeL:[150,132],ankleL:[148,164],kneeR:[170,132],ankleR:[172,164]}},
- pressFwd:{label:'Poussée vers l\u2019avant',zone:[162,86,12,14],eq:'<path class="equip" d="M58 28V150"/><circle class="equip-dot" cx="58" cy="80" r="4"/>',
-  A:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[168,70],hand:[152,64],pulley:[58,80]},
-  B:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[150,80],hand:[124,78],pulley:[58,80]}},
- curl:{label:'Flexion du coude',zone:[170,70,9,12],eq:'',
-  A:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[177,74],hand:[184,100]},
-  B:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[177,74],hand:[168,52]}},
- triceps:{label:'Extension du coude',zone:[173,66,9,11],eq:'',
-  A:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[177,74],hand:[169,48]},
-  B:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[177,74],hand:[182,102]}},
- squat:{label:'Flexion / extension des jambes',zone:[166,124,12,12],eq:'',
-  A:{head:[170,54],neck:[160,66],shoulder:[158,68],hip:[150,110],knee:[184,132],ankle:[160,164],toe:[178,166],elbow:[172,84],hand:[182,100]},
-  B:{head:[160,32],neck:[160,46],shoulder:[158,48],hip:[156,96],knee:[162,130],ankle:[160,164],toe:[178,166],elbow:[170,72],hand:[180,90]}},
- calf:{label:'Extension des chevilles',zone:[161,142,8,12],eq:'',
-  A:{head:[156,34],neck:[156,48],shoulder:[158,52],hip:[156,98],knee:[160,130],ankle:[160,164],toe:[176,166],elbow:[170,74],hand:[176,98]},
-  B:{head:[156,26],neck:[156,40],shoulder:[158,44],hip:[156,90],knee:[160,122],ankle:[160,156],toe:[176,166],elbow:[170,66],hand:[176,90]}},
- legCurl:{label:'Flexion du genou',zone:[206,114,12,8],eq:'<path class="equip" d="M100 130H254M116 130V158M242 130V158"/>',
-  A:{head:[112,116],neck:[132,118],shoulder:[136,120],hip:[174,122],knee:[204,122],ankle:[238,120],toe:[250,124],elbow:[128,132],hand:[142,134]},
-  B:{head:[112,116],neck:[132,118],shoulder:[136,120],hip:[174,122],knee:[204,122],ankle:[190,100],toe:[182,110],elbow:[128,132],hand:[142,134]}},
- hinge:{label:'Extension de hanche',zone:[168,114,12,10],eq:'<path class="equip" d="M92 108H138M100 108V158"/>',
-  A:{head:[100,94],neck:[114,102],shoulder:[116,104],hip:[170,128],knee:[206,116],ankle:[210,156],toe:[224,158],elbow:[106,116],hand:[96,128]},
-  B:{head:[100,94],neck:[114,102],shoulder:[116,104],hip:[172,102],knee:[206,114],ankle:[210,156],toe:[224,158],elbow:[106,116],hand:[96,128]}},
- core:{label:'Enroulement du tronc',zone:[146,128,16,9],eq:'<path class="equip" d="M92 152H240"/>',
-  A:{head:[104,130],neck:[122,136],shoulder:[124,138],hip:[170,144],knee:[200,120],ankle:[206,152],toe:[218,156],elbow:[112,122],hand:[118,110]},
-  B:{head:[116,116],neck:[132,126],shoulder:[134,128],hip:[170,144],knee:[200,120],ankle:[206,152],toe:[218,156],elbow:[122,110],hand:[130,100]}},
- plank:{label:'Maintien du tronc',zone:[148,104,16,9],eq:'<path class="equip" d="M90 150H250"/>',
-  A:{head:[132,86],neck:[126,94],shoulder:[118,100],hip:[178,110],knee:[208,124],ankle:[232,140],toe:[244,146],elbow:[112,120],hand:[98,124]},
-  B:{head:[132,88],neck:[126,96],shoulder:[118,102],hip:[178,108],knee:[208,124],ankle:[232,140],toe:[244,146],elbow:[112,122],hand:[98,126]}},
- raise:{label:'Élévation latérale',zone:[160,58,26,8],eq:'',
-  A:{head:[160,34],neck:[160,50],hip:[160,102],shoulderL:[144,56],shoulderR:[176,56],elbowL:[140,84],handL:[134,108],elbowR:[180,84],handR:[186,108],kneeL:[150,132],ankleL:[148,164],kneeR:[170,132],ankleR:[172,164]},
-  B:{head:[160,34],neck:[160,50],hip:[160,102],shoulderL:[144,56],shoulderR:[176,56],elbowL:[116,72],handL:[90,64],elbowR:[204,72],handR:[230,64],kneeL:[150,132],ankleL:[148,164],kneeR:[170,132],ankleR:[172,164]}}
-};
-
-var BONE_DEFS=[
- ['neck','hip','torso'],
- ['hip','knee','limb'],['knee','ankle','limb'],['ankle','toe','limb'],
- ['shoulder','elbow','limb'],['elbow','hand','limb'],
- ['neck','shoulderL','shoulder'],['neck','shoulderR','shoulder'],
- ['shoulderL','elbowL','limb'],['elbowL','handL','limb'],
- ['shoulderR','elbowR','limb'],['elbowR','handR','limb'],
- ['hip','kneeL','limb'],['kneeL','ankleL','limb'],
- ['hip','kneeR','limb'],['kneeR','ankleR','limb'],
- ['pulley','hand','equip'],['pulleyL','handL','equip'],['pulleyR','handR','equip']
-];
-var SvgNS='http://www.w3.org/2000/svg';
+/** Illustrations des mouvements (photos anatomiques) */
+var PATTERN_LABELS={bench:'Poussée horizontale',row:'Tirage horizontal',pulldown:'Tirage vertical',pressV:'Poussée au-dessus de la tête',pressFwd:'Poussée vers l’avant',curl:'Flexion du coude',triceps:'Extension du coude',squat:'Flexion / extension des jambes',calf:'Extension des chevilles',legCurl:'Flexion du genou',hinge:'Extension de hanche',core:'Enroulement du tronc',plank:'Maintien du tronc',raise:'Élévation latérale'};
 var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var diagrams=[];
-var ticking=false;
-
-function buildBones(pose){
-  var out=[];
-  for(var i=0;i<BONE_DEFS.length;i++){
-    var d=BONE_DEFS[i];
-    if(pose[d[0]]&&pose[d[1]]) out.push(d);
-  }
-  return out;
-}
-function lerp(a,b,t){return a+(b-a)*t;}
-
-function createDiagram(key){
-  var pat=PATTERNS[key]||PATTERNS.bench;
-  var bones=buildBones(pat.A);
-  var svg=document.createElementNS(SvgNS,'svg');
-  svg.setAttribute('viewBox','0 0 320 180');
-  svg.setAttribute('aria-hidden','true');
-  svg.setAttribute('focusable','false');
-  var frag='<g class="equip-layer">'+(pat.eq||'')+'</g>';
-  if(pat.zone){
-    frag+='<ellipse class="zone" cx="'+pat.zone[0]+'" cy="'+pat.zone[1]+'" rx="'+(pat.zone[2]*1.3)+'" ry="'+(pat.zone[3]*1.3)+'"/>';
-  }
-  frag+='<g class="body-layer">';
-  bones.forEach(function(b){
-    var cls=b[2]==='torso'?'figure torso':b[2]==='shoulder'?'figure shoulder':b[2]==='hl'?'muscle-line':b[2]==='equip'?'equip':'figure';
-    frag+='<line class="'+cls+'" x1="0" y1="0" x2="0" y2="0"/>';
-  });
-  frag+='</g>';
-  svg.innerHTML=frag;
-  var circle=document.createElementNS(SvgNS,'circle');
-  circle.setAttribute('class','head');
-  circle.setAttribute('r','11');
-  circle.setAttribute('cx',pat.A.head?pat.A.head[0]:160);
-  circle.setAttribute('cy',pat.A.head?pat.A.head[1]:40);
-  svg.appendChild(circle);
-  var lines=svg.querySelectorAll('.body-layer line');
-  var d={svg:svg,lines:lines,pat:pat,keys:bones,phase:0,visible:true};
-  return d;
-}
-function renderDiagram(d,u){
-  var A=d.pat.A,B=d.pat.B;
-  for(var i=0;i<d.lines.length;i++){
-    var k=d.keys[i],a=A[k[0]],b=B[k[0]],c=A[k[1]],e=B[k[1]];
-    if(!a||!b||!c||!e) continue;
-    var ln=d.lines[i];
-    ln.setAttribute('x1',lerp(a[0],b[0],u));
-    ln.setAttribute('y1',lerp(a[1],b[1],u));
-    ln.setAttribute('x2',lerp(c[0],e[0],u));
-    ln.setAttribute('y2',lerp(c[1],e[1],u));
-  }
-  var head=d.svg.querySelector('.head');
-  if(A.head&&B.head){
-    head.setAttribute('cx',lerp(A.head[0],B.head[0],u));
-    head.setAttribute('cy',lerp(A.head[1],B.head[1],u));
-  }
-}
-function loop(ts){
-  var shown=0;
-  for(var i=0;i<diagrams.length;i++){
-    var d=diagrams[i];
-    if(!d.svg.isConnected) continue;
-    if(!d.visible) continue;
-    shown++;
-    var u=0.5-0.5*Math.cos((ts/1000)*1.5+d.phase);
-    renderDiagram(d,u);
-  }
-  if(!shown){ticking=false;return;}
-  requestAnimationFrame(loop);
-}
-function startLoop(){if(!ticking&&!reduceMotion){ticking=true;requestAnimationFrame(loop);}}
 
 /* ---------- État d'affichage ---------- */
 var currentGroup=DATA[0];
@@ -577,9 +450,9 @@ function renderExercises(){
     return '<article class="card" data-key="'+key+'">'+
       '<div class="exhead"><div><h3>'+(i+1)+'. '+ex.n+'</h3><div class="equip-line">'+ex.eq+'</div></div>'+
       '<span class="tag'+(checked?' done':'')+'">'+(checked?'VALIDÉ':'À FAIRE')+'</span></div>'+
-      '<figure class="demo"><div class="demo-holder" data-pattern="'+ex.p+'"></div>'+
-      '<figcaption class="sr">Schéma animé du mouvement : '+ex.n+'. '+ex.d+'</figcaption>'+
-      '<span class="phase">Schéma · '+(PATTERNS[ex.p]?PATTERNS[ex.p].label:'mouvement')+'</span></figure>'+
+      '<figure class="demo"><img src="img/exercises/'+ex.p+'.jpg" alt="Illustration du mouvement : '+ex.n+', zone musculaire sollicitée mise en évidence." width="1120" height="630" loading="lazy" decoding="async">'+
+      '<figcaption class="sr">Illustration du mouvement : '+ex.n+'. '+ex.d+'</figcaption>'+
+      '<span class="phase">Mouvement · '+(PATTERN_LABELS[ex.p]||'mouvement')+'</span></figure>'+
       '<p class="desc">'+ex.d+'</p>'+
       '<div class="meta"><span>▦ '+sets+' séries</span><span>↻ '+reps+'</span><span>◷ Repos '+rest+' s</span></div>'+
       '<div class="btnrow">'+
@@ -591,28 +464,6 @@ function renderExercises(){
       '</article>';
   }).join('');
 
-  diagrams=[];
-  var obs=window.IntersectionObserver?new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      var d=en.target.__diagram;
-      if(d)d.visible=en.isIntersecting;
-    });
-    if(!reduceMotion)startLoop();
-  },{rootMargin:'80px'}):null;
-  list.querySelectorAll('.demo-holder').forEach(function(holder,idx){
-    var d=createDiagram(holder.dataset.pattern);
-    d.phase=idx*0.45;
-    holder.appendChild(d.svg);
-    d.svg.__diagram=d;
-    if(obs)obs.observe(d.svg);
-    diagrams.push(d);
-  });
-  if(!reduceMotion){
-    diagrams.forEach(function(d){renderDiagram(d,0.5);});
-    startLoop();
-  }else{
-    diagrams.forEach(function(d){renderDiagram(d,0.5);});
-  }
   updateValidateGroupBtn();
 }
 function updateValidateGroupBtn(){
