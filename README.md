@@ -9,6 +9,7 @@ Application web de musculation « prête à l'emploi » : 8 groupes musculaires,
 - **Schémas animés** : chaque exercice affiche un schéma de mouvement animé, étiqueté par famille (poussée horizontale, tirage vertical, flexion du genou…) avec la zone musculaire principalement sollicitée mise en évidence. Ce sont des schémas pédagogiques stylisés, pas des animations anatomiques.
 - **Validation** : on coche un exercice, ou tout un groupe d'un seul geste. La progression est conservée sur l'appareil et rechargée à la prochaine visite.
 - **Suivi** : nombre d'exercices validés sur 40, barre de progression, historique des 7 derniers jours, objectif hebdomadaire de séances réglable et progression détaillée par groupe.
+- **Export CSV** : un bouton télécharge le suivi complet (état des 40 exercices, séries, répétitions, historique des 7 jours) dans un fichier CSV prêt pour un tableur, séparateur point-virgule et encodage UTF-8 avec BOM.
 - **Chronomètre de repos** : durées de 45, 60, 90 ou 120 secondes, démarrage / pause, +15 s, réinitialisation, alerte sonore et vibration en fin de repos.
 - **Semaine type** : trois séances (haut du corps, bas du corps, bras et rappel) avec accès direct aux groupes concernés.
 - **Application installable** : manifeste, icônes et service worker permettent de l'ajouter à l'écran d'accueil et de la consulter hors ligne.
@@ -48,7 +49,7 @@ Le fichier `.nojekyll` présent à la racine évite tout traitement Jekyll inuti
 
 ## Données et confidentialité
 
-Aucun compte, aucun serveur, aucune requête réseau : la progression, l'historique et les préférences sont stockés uniquement dans le `localStorage` du navigateur, sous la clé `musclecoach.v3`. Le bouton « Effacer le suivi » du tableau de bord efface les exercices validés et l'historique après confirmation, en conservant l'objectif hebdomadaire. Les données d'une ancienne version (`mc2done`) sont migrées automatiquement.
+Aucun compte, aucun serveur, aucune requête réseau : la progression, l'historique et les préférences sont stockés uniquement dans le `localStorage` du navigateur, sous la clé `musclecoach.v3`. Le bouton « Effacer le suivi » du tableau de bord efface les exercices validés et l'historique après confirmation, en conservant l'objectif hebdomadaire. Les données d'une ancienne version (`mc2done`) sont migrées automatiquement. Le bouton « Exporter mon suivi en CSV » génère le fichier localement, sans envoi sur un serveur.
 
 ## Avertissement
 
